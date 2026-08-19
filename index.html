@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPEKTRA METALS — Výkup a recyklácia kovov</title>
+<meta name="description" content="Výkup drahých kovov, technických kovov a vzácnych zemín. Rýchle vyplatenie, bezplatná analýza, odvoz na Slovensku aj v okolitých krajinách.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1B1D1C; --bg-card:#232624; --bg-card-2:#282B29;
+    --ink:#EDEAE2; --ink-dim:#A8ACA4;
+    --brass:#C7924F; --brass-bright:#E0AC6A;
+    --patina:#5C8B7C; --violet:#8C82A0;
+    --line:#3A3D3A; --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans', sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;} }
+  a{color:inherit;}
+  h1,h2,h3{font-family:'Big Shoulders Display', sans-serif; text-transform:uppercase; letter-spacing:0.01em; font-weight:700; line-height:0.95;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  :focus-visible{outline:2px solid var(--brass-bright); outline-offset:3px;}
+
+  .ticker{background:#141514; border-bottom:1px solid var(--line); overflow:hidden; white-space:nowrap; padding:8px 0;}
+  .ticker-track{display:inline-block; animation:scroll 32s linear infinite; font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:0.02em; color:var(--ink-dim);}
+  .ticker-track span{margin-right:38px;}
+  .ticker-track span b{color:var(--brass-bright); font-weight:600;}
+  @keyframes scroll{0%{transform:translateX(0);} 100%{transform:translateX(-50%);}}
+
+  header.site{position:sticky; top:0; z-index:50; background:rgba(27,29,28,0.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line);}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1180px; margin:0 auto; gap:16px; flex-wrap:wrap;}
+  .logo{font-family:'Big Shoulders Display', sans-serif; font-weight:900; font-size:22px; letter-spacing:0.03em; display:flex; align-items:center; gap:10px; text-decoration:none;}
+  .logo-mark{width:12px; height:12px; background:var(--brass-bright); transform:rotate(45deg); flex-shrink:0;}
+  .navlinks{display:flex; gap:24px; list-style:none; font-size:14px; align-items:center;}
+  .navlinks a{text-decoration:none; color:var(--ink-dim); transition:color .15s;}
+  .navlinks a:hover{color:var(--brass-bright);}
+  .nav-right{display:flex; align-items:center; gap:14px;}
+  .lang-switch{display:flex; gap:2px; border:1px solid var(--line); border-radius:20px; padding:3px;}
+  .lang-switch button{background:none; border:0; color:var(--ink-dim); font-family:'IBM Plex Mono',monospace; font-size:11.5px; padding:5px 9px; border-radius:16px; cursor:pointer; letter-spacing:0.03em;}
+  .lang-switch button.active{background:var(--brass); color:#161715; font-weight:600;}
+  .nav-cta{background:var(--brass); color:#161715; font-weight:600; font-size:13.5px; padding:9px 18px; text-decoration:none; letter-spacing:0.02em; border-radius:var(--radius); white-space:nowrap;}
+  .nav-cta:hover{background:var(--brass-bright);}
+  .burger{display:none; background:none; border:0; color:var(--ink); font-size:22px; cursor:pointer;}
+  @media (max-width:920px){
+    .navlinks{position:absolute; top:100%; left:0; right:0; background:var(--bg); border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; padding:18px 24px; gap:16px; display:none;}
+    .navlinks.open{display:flex;}
+    .burger{display:block;}
+    .nav-cta{display:none;}
+  }
+
+  .hero{padding:80px 0 60px; position:relative; border-bottom:1px solid var(--line);
+    background:radial-gradient(ellipse at 85% -10%, rgba(199,146,79,0.14), transparent 55%), radial-gradient(ellipse at -10% 110%, rgba(92,139,124,0.10), transparent 50%);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--patina); margin-bottom:18px; display:flex; align-items:center; gap:10px;}
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--patina);}
+  .hero h1{font-size:clamp(36px, 6vw, 78px); max-width:17ch; margin-bottom:22px;}
+  .hero h1 em{font-style:normal; color:var(--brass-bright);}
+  .hero p.lead{font-size:17px; color:var(--ink-dim); max-width:52ch; margin-bottom:30px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{background:var(--brass); color:#161715; text-decoration:none; padding:14px 26px; font-weight:600; font-size:14.5px; border-radius:var(--radius); letter-spacing:0.01em; transition:background .15s;}
+  .btn-primary:hover{background:var(--brass-bright);}
+  .btn-ghost{border:1px solid var(--line); color:var(--ink); text-decoration:none; padding:14px 26px; font-weight:500; font-size:14.5px; border-radius:var(--radius); transition:border-color .15s;}
+  .btn-ghost:hover{border-color:var(--brass-bright);}
+
+  .quick-contact{display:flex; gap:10px; flex-wrap:wrap; margin-top:28px;}
+  .quick-contact a{display:flex; align-items:center; gap:8px; border:1px solid var(--line); padding:10px 16px; text-decoration:none; font-size:13.5px; color:var(--ink); border-radius:20px; transition:border-color .15s;}
+  .quick-contact a:hover{border-color:var(--brass-bright);}
+  .quick-contact .dot{width:7px; height:7px; border-radius:50%; background:var(--patina); flex-shrink:0;}
+  .quick-contact a.wa .dot{background:#5FB878;}
+
+  .hero-cert{margin-top:48px; border:1px solid var(--line); background:var(--bg-card); padding:22px 24px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .hero-cert div{border-left:2px solid var(--brass); padding-left:14px;}
+  .hero-cert .num{font-family:'IBM Plex Mono',monospace; font-size:22px; color:var(--brass-bright); display:block;}
+  .hero-cert .lbl{font-size:12px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.04em;}
+  @media (max-width:760px){ .hero-cert{grid-template-columns:1fr 1fr;} }
+
+  section{padding:72px 0;}
+  .section-head{margin-bottom:40px; max-width:60ch;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(26px,3.6vw,40px);}
+  .section-head p{color:var(--ink-dim); margin-top:14px; font-size:15.5px;}
+
+  .process{border-bottom:1px solid var(--line);}
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .step{background:var(--bg); padding:28px 24px;}
+  .step .idx{font-family:'IBM Plex Mono',monospace; color:var(--brass); font-size:13px; margin-bottom:16px; display:block;}
+  .step h3{font-size:19px; text-transform:none; letter-spacing:0; font-weight:600; font-family:'IBM Plex Sans',sans-serif; margin-bottom:10px;}
+  .step p{font-size:13.5px; color:var(--ink-dim);}
+  @media (max-width:900px){.steps{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.steps{grid-template-columns:1fr;}}
+
+  .cat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .cat-card{background:var(--bg-card); border:1px solid var(--line); padding:24px; border-top:3px solid var(--tag, var(--brass)); transition:transform .15s;}
+  .cat-card:hover{transform:translateY(-3px);}
+  .cat-card h3{font-family:'IBM Plex Sans',sans-serif; text-transform:none; letter-spacing:0; font-size:17.5px; font-weight:600; margin-bottom:10px;}
+  .cat-card p{font-size:13.5px; color:var(--ink-dim); margin-bottom:14px;}
+  .cat-card .tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .cat-card .tags span{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-dim); border:1px solid var(--line); padding:3px 8px; border-radius:20px;}
+  @media (max-width:900px){.cat-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.cat-grid{grid-template-columns:1fr;}}
+
+  .price-tabs{display:flex; gap:8px; margin-bottom:26px; flex-wrap:wrap;}
+  .price-tab{font-family:'IBM Plex Mono',monospace; font-size:12.5px; background:none; border:1px solid var(--line); color:var(--ink-dim); padding:9px 16px; cursor:pointer; border-radius:20px; transition:all .15s;}
+  .price-tab.active{border-color:var(--brass-bright); color:var(--brass-bright); background:rgba(199,146,79,0.08);}
+  .price-panel{display:none;}
+  .price-panel.active{display:block;}
+  table.price{width:100%; border-collapse:collapse;}
+  table.price th{text-align:left; font-family:'IBM Plex Mono',monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-dim); padding:10px 14px; border-bottom:1px solid var(--line);}
+  table.price td{padding:13px 14px; border-bottom:1px solid var(--line); font-size:14.5px;}
+  table.price tr td:first-child{border-left:2px solid var(--tag, var(--brass)); font-weight:500;}
+  table.price td.price-val{font-family:'IBM Plex Mono',monospace; color:var(--brass-bright); text-align:right; white-space:nowrap;}
+  table.price td.on-request{font-family:'IBM Plex Mono',monospace; color:var(--ink-dim); text-align:right; font-style:italic; font-size:13px;}
+  table.price tbody tr:hover{background:rgba(255,255,255,0.02);}
+  .badge-fixed{font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--patina); border:1px solid var(--patina); border-radius:10px; padding:1px 6px; margin-left:8px; vertical-align:middle;}
+  .price-note{margin-top:20px; font-size:13px; color:var(--ink-dim); border-left:2px solid var(--patina); padding-left:14px;}
+  .price-updated{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink-dim); margin-bottom:18px;}
+
+  .why{background:var(--bg-card); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .why-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:start;}
+  .why-list{display:flex; flex-direction:column; gap:22px; margin-top:8px;}
+  .why-item{display:flex; gap:16px;}
+  .why-item .mark{font-family:'IBM Plex Mono',monospace; color:var(--brass); font-size:13px; flex-shrink:0; padding-top:3px;}
+  .why-item h4{font-size:16px; font-weight:600; margin-bottom:4px;}
+  .why-item p{font-size:13.5px; color:var(--ink-dim);}
+  @media (max-width:860px){.why-grid{grid-template-columns:1fr; gap:34px;}}
+
+  .contact-wrap{display:grid; grid-template-columns:1fr 1fr; gap:52px;}
+  .contact-info h2{font-size:clamp(26px,3.4vw,38px); margin-bottom:16px;}
+  .contact-info p{color:var(--ink-dim); margin-bottom:26px; font-size:15px; max-width:44ch;}
+  .contact-detail{display:flex; gap:14px; margin-bottom:16px; align-items:flex-start;}
+  .contact-detail .lbl{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--patina); text-transform:uppercase; width:100px; flex-shrink:0; padding-top:2px;}
+  .contact-detail .val{font-size:15px;}
+  .contact-detail .val a{text-decoration:none; color:var(--brass-bright);}
+  .fast-reply{margin-top:20px; padding:14px 16px; background:var(--bg-card); border:1px solid var(--line); border-left:2px solid var(--patina); font-size:13.5px; color:var(--ink-dim);}
+  form{background:var(--bg-card); border:1px solid var(--line); padding:30px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:12.5px; color:var(--ink-dim); margin-bottom:7px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:0.03em;}
+  .field input, .field select, .field textarea{width:100%; background:#1B1D1C; border:1px solid var(--line); color:var(--ink); padding:12px 14px; font-family:'IBM Plex Sans',sans-serif; font-size:14.5px; border-radius:var(--radius);}
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--brass-bright); outline:none;}
+  .field textarea{resize:vertical; min-height:90px;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  form button{width:100%; background:var(--brass); color:#161715; border:0; padding:15px; font-weight:600; font-size:14.5px; cursor:pointer; border-radius:var(--radius); margin-top:4px; transition:background .15s;}
+  form button:hover{background:var(--brass-bright);}
+  .form-note{font-size:12px; color:var(--ink-dim); margin-top:12px;}
+  @media (max-width:860px){.contact-wrap{grid-template-columns:1fr;} .row2{grid-template-columns:1fr;}}
+
+  footer{border-top:1px solid var(--line); padding:36px 0 26px;}
+  .footer-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; margin-bottom:26px;}
+  .footer-cols{display:flex; gap:56px; flex-wrap:wrap;}
+  .footer-cols h5{font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-dim); margin-bottom:12px;}
+  .footer-cols ul{list-style:none; display:flex; flex-direction:column; gap:8px;}
+  .footer-cols a{font-size:14px; text-decoration:none; color:var(--ink-dim); transition:color .15s;}
+  .footer-cols a:hover{color:var(--brass-bright);}
+  .footer-bottom{border-top:1px solid var(--line); padding-top:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--ink-dim);}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<header class="site">
+  <nav>
+    <a href="#top" class="logo"><span class="logo-mark"></span>SPEKTRA METALS</a>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#proces" data-i18n="nav.process">Ako to funguje</a></li>
+      <li><a href="#kategorie" data-i18n="nav.categories">Kovy</a></li>
+      <li><a href="#cennik" data-i18n="nav.prices">Cenník</a></li>
+      <li><a href="#preco-my" data-i18n="nav.why">Prečo my</a></li>
+      <li><a href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switch" id="langSwitch">
+        <button data-lang="sk" class="active">SK</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="cs">CS</button>
+        <button data-lang="de">DE</button>
+      </div>
+      <a href="#kontakt" class="nav-cta" data-i18n="nav.cta">Vyžiadať ponuku</a>
+    </div>
+    <button class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Výkupňa a laboratórna analýza kovov</p>
+      <h1 data-i18n="hero.title">Predávate kov? My ho <em>vážime presne</em> a platíme férovo.</h1>
+      <p class="lead" data-i18n="hero.lead">Vykupujeme drahé kovy, žiaruvzdorné a technologické kovy, vzácne zeminy aj priemyselný odpad s obsahom kovov. Nezávislá laboratórna analýza, bezplatný zvoz kontajnerov a rýchle vyplatenie.</p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn-primary" data-i18n="hero.btn1">Poslať dopyt na výkup</a>
+        <a href="#cennik" class="btn-ghost" data-i18n="hero.btn2">Zobraziť cenník →</a>
+      </div>
+      <div class="quick-contact">
+        <a href="tel:+421952263738"><span class="dot"></span>+421 952 263 738</a>
+        <a href="mailto:ivanvitrenko990@gmail.com"><span class="dot"></span>ivanvitrenko990@gmail.com</a>
+        <a class="wa" href="https://wa.me/421952263738" target="_blank" rel="noopener"><span class="dot"></span>WhatsApp</a>
+      </div>
+      <div class="hero-cert">
+        <div><span class="num">17+</span><span class="lbl" data-i18n="hero.cert1">rokov v odbore</span></div>
+        <div><span class="num">60+</span><span class="lbl" data-i18n="hero.cert2">vykupovaných kovov</span></div>
+        <div><span class="num" data-i18n="hero.cert3num">Rýchlo</span><span class="lbl" data-i18n="hero.cert3">e-mail / WhatsApp</span></div>
+        <div><span class="num">0 €</span><span class="lbl" data-i18n="hero.cert4">za analýzu a zvoz</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="proces">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="process.eyebrow">Postup výkupu</p>
+        <h2 data-i18n="process.title">Od dopytu po platbu v štyroch krokoch</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="idx">01 / <span data-i18n="process.s1.tag">DOPYT</span></span>
+          <h3 data-i18n="process.s1.h">Pošlete nám údaje</h3>
+          <p data-i18n="process.s1.p">Napíšte nám druh a približné množstvo materiálu e-mailom, cez WhatsApp alebo formulár nižšie.</p>
+        </div>
+        <div class="step">
+          <span class="idx">02 / <span data-i18n="process.s2.tag">ZVOZ</span></span>
+          <h3 data-i18n="process.s2.h">Doručenie alebo odvoz</h3>
+          <p data-i18n="process.s2.p">Materiál nám zašlete sami, alebo zabezpečíme bezplatný zvoz vrátane zberných nádob.</p>
+        </div>
+        <div class="step">
+          <span class="idx">03 / <span data-i18n="process.s3.tag">ANALÝZA</span></span>
+          <h3 data-i18n="process.s3.h">Nezávislý rozbor</h3>
+          <p data-i18n="process.s3.p">Presné stanovenie obsahu kovu v nezávislom laboratóriu, výsledok vám zašleme na kontrolu.</p>
+        </div>
+        <div class="step">
+          <span class="idx">04 / <span data-i18n="process.s4.tag">PLATBA</span></span>
+          <h3 data-i18n="process.s4.h">Vyplatenie</h3>
+          <p data-i18n="process.s4.p">Po odsúhlasení rozboru vyplácame na účet alebo v hotovosti pri osobnom odovzdaní.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kategorie">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="cat.eyebrow">Čo vykupujeme</p>
+        <h2 data-i18n="cat.title">Šesť skupín kovov a materiálov</h2>
+        <p data-i18n="cat.lead">Zoznam nie je konečný — neznáme zliatiny a materiály radi otestujeme vo vlastnom laboratóriu.</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card" style="--tag:var(--brass)">
+          <h3 data-i18n="cat.c1.h">Drahé kovy</h3>
+          <p data-i18n="cat.c1.p">Zlato, striebro, platina, paládium a kovy platinovej skupiny — v akejkoľvek podobe vrátane roztokov a solí.</p>
+          <div class="tags"><span>Au</span><span>Ag</span><span>Pt</span><span>Pd</span><span>Ir · Rh · Ru · Os</span></div>
+        </div>
+        <div class="cat-card" style="--tag:var(--patina)">
+          <h3 data-i18n="cat.c2.h">Žiaruvzdorné kovy a tvrdý zliatina</h3>
+          <p data-i18n="cat.c2.p">Volfrám, tantal, molybdén, hafnium, rénium, HSS oceľ a tvrdý zliatina (VHM) z výroby a opotrebovaných nástrojov.</p>
+          <div class="tags"><span>W</span><span>Ta</span><span>Mo</span><span>HSS</span><span>Tvrdý zliatina</span></div>
+        </div>
+        <div class="cat-card" style="--tag:var(--violet)">
+          <h3 data-i18n="cat.c3.h">Technologické kovy</h3>
+          <p data-i18n="cat.c3.p">Indium, gálium, germánium, telúr a selén z displejov, polovodičov a optických súčiastok.</p>
+          <div class="tags"><span>In</span><span>Ga</span><span>Ge</span><span>Te</span><span>Se</span></div>
+        </div>
+        <div class="cat-card" style="--tag:var(--brass)">
+          <h3 data-i18n="cat.c4.h">Vzácne zeminy</h3>
+          <p data-i18n="cat.c4.p">Neodým a dysprózium z magnetov, ako aj ostatné prvky vzácnych zemín v kovovej či oxidickej forme.</p>
+          <div class="tags"><span>Nd</span><span>Dy</span><span>Y</span><span>La · Ce · Pr</span></div>
+        </div>
+        <div class="cat-card" style="--tag:var(--patina)">
+          <h3 data-i18n="cat.c5.h">Bežné a farebné kovy</h3>
+          <p data-i18n="cat.c5.p">Meď, nikel, cín, kobalt, titán, zirkónium, bizmut a antimón v čistej i legovanej forme.</p>
+          <div class="tags"><span>Cu</span><span>Ni</span><span>Sn</span><span>Co · Ti · Bi</span></div>
+        </div>
+        <div class="cat-card" style="--tag:var(--violet)">
+          <h3 data-i18n="cat.c6.h">Priemyselný a elektroodpad</h3>
+          <p data-i18n="cat.c6.p">Galvanické kaly, katalyzátory, dosky plošných spojov, spájkovacie zvyšky a laboratórne zvyšky.</p>
+          <div class="tags"><span data-i18n="cat.c6.t1">Kaly</span><span data-i18n="cat.c6.t2">Katalyzátory</span><span>DPS</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cennik">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="price.eyebrow">Aktuálny cenník</p>
+        <h2 data-i18n="price.title">Výkupné ceny</h2>
+        <p data-i18n="price.lead">Ceny drahých a bežných kovov predstavujú 45 % aktuálnej burzovej spotovej ceny a aktualizujú sa automaticky. Ceny označené <span class="badge-fixed">PEVNÁ</span> sú stanovené priamo nami a burzovým kurzom sa neriadia. Presná cena vždy vzniká po laboratórnom rozbore konkrétnej zásielky.</p>
+      </div>
+      <p class="price-updated" id="priceUpdated" data-i18n="price.loading">Načítavam aktuálny kurz…</p>
+
+      <div class="price-tabs" role="tablist">
+        <button class="price-tab active" data-tab="drahe" data-i18n="price.tab1">Drahé kovy</button>
+        <button class="price-tab" data-tab="bezne" data-i18n="price.tab2">Bežné kovy</button>
+        <button class="price-tab" data-tab="ziaruvzdorne" data-i18n="price.tab3">Žiaruvzdorné a tech. kovy</button>
+        <button class="price-tab" data-tab="zeminy" data-i18n="price.tab4">Vzácne zeminy</button>
+      </div>
+
+      <div class="price-panel active" id="panel-drahe" style="--tag:var(--brass)">
+        <table class="price">
+          <thead><tr><th data-i18n="price.th.material">Materiál</th><th style="text-align:right" data-i18n="price.th.purity">Rýdzosť</th><th style="text-align:right" data-i18n="price.th.price">Výkupná cena</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="mat.au">Zlato</td><td style="text-align:right" class="mono">999</td><td class="price-val" id="p-au">58,05 € / g</td></tr>
+            <tr><td data-i18n="mat.ag">Striebro</td><td style="text-align:right" class="mono">999</td><td class="price-val" id="p-ag">0,86 € / g</td></tr>
+            <tr><td data-i18n="mat.pt">Platina</td><td style="text-align:right" class="mono">999</td><td class="price-val" id="p-pt">23,34 € / g</td></tr>
+            <tr><td data-i18n="mat.pd">Paládium</td><td style="text-align:right" class="mono">999</td><td class="price-val" id="p-pd">17,51 € / g</td></tr>
+            <tr><td data-i18n="mat.ir">Irídium</td><td style="text-align:right" class="mono">999</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+            <tr><td data-i18n="mat.rh">Ródium</td><td style="text-align:right" class="mono">999</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+            <tr><td data-i18n="mat.ru">Ruténium</td><td style="text-align:right" class="mono">999</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+            <tr><td data-i18n="mat.os">Osmium</td><td style="text-align:right" class="mono">999</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="price-panel" id="panel-bezne" style="--tag:var(--patina)">
+        <table class="price">
+          <thead><tr><th data-i18n="price.th.material">Materiál</th><th style="text-align:right" data-i18n="price.th.form">Forma</th><th style="text-align:right" data-i18n="price.th.price">Výkupná cena</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="mat.cu">Meď</td><td style="text-align:right" class="mono" data-i18n="mat.cu.form">holá / Millberry</td><td class="price-val" id="p-cu">6,03 € / kg</td></tr>
+            <tr><td data-i18n="mat.ni">Nikel</td><td style="text-align:right" class="mono">99,9 %</td><td class="price-val" id="p-ni">6,44 € / kg</td></tr>
+            <tr><td data-i18n="mat.sn">Cín</td><td style="text-align:right" class="mono">99,9 %</td><td class="price-val" id="p-sn">23,09 € / kg</td></tr>
+            <tr><td data-i18n="mat.co">Kobalt</td><td style="text-align:right" class="mono">99,8 %</td><td class="price-val" id="p-co">13,50 € / kg</td></tr>
+            <tr><td data-i18n="mat.al">Hliník</td><td style="text-align:right" class="mono" data-i18n="mat.al.form">čistý</td><td class="price-val" id="p-al">0,99 € / kg</td></tr>
+            <tr><td data-i18n="mat.ti">Titán</td><td style="text-align:right" class="mono" data-i18n="mat.ti.form">triesky / plech</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+            <tr><td data-i18n="mat.bi">Bizmut</td><td style="text-align:right" class="mono">6N</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+            <tr><td data-i18n="mat.sb">Antimón</td><td style="text-align:right" class="mono">99,9 %</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="price-panel" id="panel-ziaruvzdorne" style="--tag:var(--violet)">
+        <table class="price">
+          <thead><tr><th data-i18n="price.th.material">Materiál</th><th style="text-align:right" data-i18n="price.th.form">Forma</th><th style="text-align:right" data-i18n="price.th.price">Výkupná cena</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="mat.hss">HSS rýchloreznú oceľ</td><td style="text-align:right" class="mono" data-i18n="mat.hss.form">zmiešaná</td><td class="price-val">5,00 € / kg <span class="badge-fixed" data-i18n="price.fixed">PEVNÁ</span></td></tr>
+            <tr><td data-i18n="mat.hm">Tvrdý zliatina (VHM)</td><td style="text-align:right" class="mono" data-i18n="mat.hm.form">vrtáky, doštičky</td><td class="price-val">60,00 € / kg <span class="badge-fixed" data-i18n="price.fixed">PEVNÁ</span></td></tr>
+            <tr><td data-i18n="mat.ta">Tantal</td><td style="text-align:right" class="mono">99,95 %</td><td class="price-val">184,00 € / kg <span class="badge-fixed" data-i18n="price.fixed">PEVNÁ</span></td></tr>
+            <tr><td data-i18n="mat.hf">Hafnium</td><td style="text-align:right" class="mono" data-i18n="mat.hf.form">max 1 % Zr</td><td class="price-val">2 760,00 € / kg <span class="badge-fixed" data-i18n="price.fixed">PEVNÁ</span></td></tr>
+            <tr><td data-i18n="mat.ge">Germánium</td><td style="text-align:right" class="mono" data-i18n="mat.ge.form">linzy / zlomky</td><td class="price-val">2 760,00 € / kg <span class="badge-fixed" data-i18n="price.fixed">PEVNÁ</span></td></tr>
+            <tr><td data-i18n="mat.w">Volfrám</td><td style="text-align:right" class="mono">99,95 %</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+            <tr><td data-i18n="mat.mo">Molybdén</td><td style="text-align:right" class="mono">99,95 %</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+            <tr><td data-i18n="mat.nb">Nióbium</td><td style="text-align:right" class="mono">99,9 %</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+            <tr><td data-i18n="mat.ga">Gálium</td><td style="text-align:right" class="mono">6N5</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+            <tr><td data-i18n="mat.in">Indium</td><td style="text-align:right" class="mono">6N5</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="price-panel" id="panel-zeminy" style="--tag:var(--brass)">
+        <table class="price">
+          <thead><tr><th data-i18n="price.th.material">Materiál</th><th style="text-align:right" data-i18n="price.th.form">Forma</th><th style="text-align:right" data-i18n="price.th.price">Výkupná cena</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="mat.nd">Neodým</td><td style="text-align:right" class="mono" data-i18n="mat.nd.form">kov / NdFeB magnety</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+            <tr><td data-i18n="mat.dy">Dysprózium</td><td style="text-align:right" class="mono">99,99 %</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+            <tr><td data-i18n="mat.y">Ytrium</td><td style="text-align:right" class="mono">99,99 %</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+            <tr><td data-i18n="mat.lace">Lantán / Cér / Praseodým</td><td style="text-align:right" class="mono" data-i18n="mat.lace.form">zmiešaný</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+            <tr><td data-i18n="mat.eu">Európium / Terbium</td><td style="text-align:right" class="mono" data-i18n="mat.eu.form">oxid</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+            <tr><td data-i18n="mat.sm">Samárium / Gadolínium</td><td style="text-align:right" class="mono" data-i18n="mat.sm.form">kov / oxid</td><td class="on-request" data-i18n="price.onrequest">cena na vyžiadanie</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="price-note" data-i18n="price.note">Ceny drahých a bežných kovov sa prepočítavajú automaticky z burzového kurzu (45 % spotovej ceny) raz denne. Pevné ceny a ceny na vyžiadanie stanovujeme individuálne. Záväzná cena vzniká vždy až po písomnom potvrdení výsledku analýzy.</p>
+    </div>
+  </section>
+
+  <section class="why" id="preco-my">
+    <div class="wrap">
+      <div class="why-grid">
+        <div>
+          <p class="eyebrow" data-i18n="why.eyebrow">Prečo predať práve nám</p>
+          <h2 data-i18n="why.title">Transparentnosť je súčasť ceny</h2>
+          <p style="color:var(--ink-dim); margin-top:16px; max-width:46ch;" data-i18n="why.lead">Nie sme len zberňa druhotných surovín — máme vlastné laboratórne zázemie a spracúvame aj materiály, ktoré bežný výkup odmieta.</p>
+        </div>
+        <div class="why-list">
+          <div class="why-item"><span class="mark">→</span><div><h4 data-i18n="why.i1.h">Rýchla odozva na e-mail a WhatsApp</h4><p data-i18n="why.i1.p">Na dopyty poslané na e-mail alebo WhatsApp odpovedáme v najkratšom možnom čase.</p></div></div>
+          <div class="why-item"><span class="mark">→</span><div><h4 data-i18n="why.i2.h">Bezplatné zberné nádoby a zvoz</h4><p data-i18n="why.i2.p">Pre pravidelných dodávateľov zabezpečíme kontajnery a špedičný odvoz bez poplatku.</p></div></div>
+          <div class="why-item"><span class="mark">→</span><div><h4 data-i18n="why.i3.h">Nezávislá analýza</h4><p data-i18n="why.i3.p">Rozbor prebieha v externom laboratóriu, výsledok dostanete k nahliadnutiu pred vyplatením.</p></div></div>
+          <div class="why-item"><span class="mark">→</span><div><h4 data-i18n="why.i4.h">Prijímame aj neznáme zliatiny</h4><p data-i18n="why.i4.p">Materiál, ktorý neviete zaradiť, otestujeme a navrhneme správne zatriedenie.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap">
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <p class="eyebrow" data-i18n="contact.eyebrow">Kontakt</p>
+          <h2 data-i18n="contact.title">Pripravte si dopyt a napíšte nám</h2>
+          <p data-i18n="contact.lead">Pri väčších objemoch odporúčame priložiť fotografiu materiálu.</p>
+          <div class="contact-detail"><span class="lbl" data-i18n="contact.phone">Telefón</span><span class="val"><a href="tel:+421952263738">+421 952 263 738</a></span></div>
+          <div class="contact-detail"><span class="lbl" data-i18n="contact.email">E-mail</span><span class="val"><a href="mailto:ivanvitrenko990@gmail.com">ivanvitrenko990@gmail.com</a></span></div>
+          <div class="contact-detail"><span class="lbl">WhatsApp</span><span class="val"><a href="https://wa.me/421952263738" target="_blank" rel="noopener">+421 952 263 738</a></span></div>
+          <div class="contact-detail"><span class="lbl" data-i18n="contact.hours">Prevádzka</span><span class="val" data-i18n="contact.hoursval">Po – Pia, 8:00 – 16:00</span></div>
+          <div class="fast-reply" data-i18n="contact.fast">Pre najrýchlejšiu odpoveď nás prosím kontaktujte na e-mail alebo WhatsApp — odpovedáme v najkratšom možnom čase.</div>
+        </div>
+        <form id="contactForm">
+          <div class="row2">
+            <div class="field"><label for="name" data-i18n="form.name">Meno / firma</label><input id="name" type="text" required></div>
+            <div class="field"><label for="phone" data-i18n="form.phone">Telefón</label><input id="phone" type="tel" required></div>
+          </div>
+          <div class="field"><label for="email" data-i18n="form.email">E-mail</label><input id="email" type="email" required></div>
+          <div class="field">
+            <label for="material" data-i18n="form.material">Druh materiálu</label>
+            <select id="material">
+              <option data-i18n="form.opt1">Drahé kovy</option>
+              <option data-i18n="form.opt2">Bežné a farebné kovy</option>
+              <option data-i18n="form.opt3">Žiaruvzdorné, HSS, tvrdý zliatina</option>
+              <option data-i18n="form.opt4">Vzácne zeminy</option>
+              <option data-i18n="form.opt5">Priemyselný / elektroodpad</option>
+              <option data-i18n="form.opt6">Neviem zaradiť — potrebujem analýzu</option>
+            </select>
+          </div>
+          <div class="field"><label for="msg" data-i18n="form.msg">Popis a približné množstvo</label><textarea id="msg" data-i18n-ph="form.msgph" placeholder="Napr. 40 kg zmiešaného tvrdého zliatina, VHM vrtáky..."></textarea></div>
+          <button type="submit" data-i18n="form.submit">Odoslať dopyt</button>
+          <p class="form-note" data-i18n="form.note">Odoslaním súhlasíte so spracovaním kontaktných údajov na účely vybavenia dopytu.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <a href="#top" class="logo"><span class="logo-mark"></span>SPEKTRA METALS</a>
+      <div class="footer-cols">
+        <div>
+          <h5 data-i18n="footer.nav">Navigácia</h5>
+          <ul>
+            <li><a href="#proces" data-i18n="nav.process">Ako to funguje</a></li>
+            <li><a href="#kategorie" data-i18n="nav.categories">Kovy</a></li>
+            <li><a href="#cennik" data-i18n="nav.prices">Cenník</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 data-i18n="footer.company">Spoločnosť</h5>
+          <ul>
+            <li><a href="#preco-my" data-i18n="nav.why">Prečo my</a></li>
+            <li><a href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer.rights">© 2026 Spektra Metals. Ceny sú orientačné a bez záruky.</span>
+      <span data-i18n="footer.built">Web postavený pre GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+sk: {}, // Slovak is the default text already in the HTML, so it has no overrides
+en: {
+"nav.process":"How it works","nav.categories":"Metals","nav.prices":"Price list","nav.why":"Why us","nav.contact":"Contact","nav.cta":"Request an offer",
+"hero.eyebrow":"Metal buy-back and lab analysis",
+"hero.title":"Selling metal? We weigh it precisely and pay fairly.",
+"hero.lead":"We buy precious metals, refractory and technology metals, rare earths and industrial scrap containing metals. Independent lab analysis, free container pickup and fast payout.",
+"hero.btn1":"Send a buy-back request","hero.btn2":"View price list →",
+"hero.cert1":"years in the business","hero.cert2":"metals purchased","hero.cert3num":"Fast","hero.cert3":"email / WhatsApp","hero.cert4":"analysis and pickup",
+"process.eyebrow":"Buy-back process","process.title":"From inquiry to payout in four steps",
+"process.s1.tag":"INQUIRY","process.s1.h":"Send us the details","process.s1.p":"Tell us the type and approximate quantity of material by email, WhatsApp or the form below.",
+"process.s2.tag":"PICKUP","process.s2.h":"Delivery or pickup","process.s2.p":"Send the material yourself, or we arrange free pickup including collection containers.",
+"process.s3.tag":"ANALYSIS","process.s3.h":"Independent assay","process.s3.p":"Precise metal content is determined at an independent lab; we send you the result for approval.",
+"process.s4.tag":"PAYOUT","process.s4.h":"Payment","process.s4.p":"Once you approve the assay, we pay to your account or in cash on personal handover.",
+"cat.eyebrow":"What we buy","cat.title":"Six groups of metals and materials","cat.lead":"This list isn't exhaustive — we're happy to test unknown alloys and materials in our own lab.",
+"cat.c1.h":"Precious metals","cat.c1.p":"Gold, silver, platinum, palladium and platinum-group metals — in any form, including solutions and salts.",
+"cat.c2.h":"Refractory metals and carbide","cat.c2.p":"Tungsten, tantalum, molybdenum, hafnium, rhenium, HSS steel and hard metal (carbide) from manufacturing and worn tools.",
+"cat.c3.h":"Technology metals","cat.c3.p":"Indium, gallium, germanium, tellurium and selenium from displays, semiconductors and optical components.",
+"cat.c4.h":"Rare earths","cat.c4.p":"Neodymium and dysprosium from magnets, as well as other rare-earth elements in metallic or oxide form.",
+"cat.c5.h":"Common and non-ferrous metals","cat.c5.p":"Copper, nickel, tin, cobalt, titanium, zirconium, bismuth and antimony, pure or alloyed.",
+"cat.c6.h":"Industrial and e-waste","cat.c6.p":"Galvanic sludge, catalysts, circuit boards, soldering residues and lab residues.",
+"cat.c6.t1":"Sludge","cat.c6.t2":"Catalysts",
+"price.eyebrow":"Current price list","price.title":"Buy-back prices",
+"price.lead":"Prices for precious and common metals are 45% of the current exchange spot price and update automatically. Prices marked <span class=\"badge-fixed\">FIXED</span> are set by us directly and don't follow the exchange rate. The binding price is always set after a lab analysis of the specific shipment.",
+"price.loading":"Loading current exchange rate…",
+"price.tab1":"Precious metals","price.tab2":"Common metals","price.tab3":"Refractory & tech metals","price.tab4":"Rare earths",
+"price.th.material":"Material","price.th.purity":"Purity","price.th.form":"Form","price.th.price":"Buy-back price",
+"price.onrequest":"price on request","price.fixed":"FIXED",
+"price.note":"Prices for precious and common metals are recalculated automatically from the exchange rate (45% of spot) once a day. Fixed prices and on-request prices are set individually. The binding price is always set after written confirmation of the analysis result.",
+"mat.au":"Gold","mat.ag":"Silver","mat.pt":"Platinum","mat.pd":"Palladium","mat.ir":"Iridium","mat.rh":"Rhodium","mat.ru":"Ruthenium","mat.os":"Osmium",
+"mat.cu":"Copper","mat.cu.form":"bare / Millberry","mat.ni":"Nickel","mat.sn":"Tin","mat.co":"Cobalt","mat.al":"Aluminium","mat.al.form":"pure",
+"mat.ti":"Titanium","mat.ti.form":"chips / sheet","mat.bi":"Bismuth","mat.sb":"Antimony",
+"mat.hss":"HSS high-speed steel","mat.hss.form":"mixed","mat.hm":"Hard metal (carbide)","mat.hm.form":"drills, inserts",
+"mat.ta":"Tantalum","mat.hf":"Hafnium","mat.hf.form":"max 1% Zr","mat.ge":"Germanium","mat.ge.form":"lenses / scrap",
+"mat.w":"Tungsten","mat.mo":"Molybdenum","mat.nb":"Niobium","mat.ga":"Gallium","mat.in":"Indium",
+"mat.nd":"Neodymium","mat.nd.form":"metal / NdFeB magnets","mat.dy":"Dysprosium","mat.y":"Yttrium",
+"mat.lace":"Lanthanum / Cerium / Praseodymium","mat.lace.form":"mixed","mat.eu":"Europium / Terbium","mat.eu.form":"oxide","mat.sm":"Samarium / Gadolinium","mat.sm.form":"metal / oxide",
+"why.eyebrow":"Why sell to us","why.title":"Transparency is part of the price",
+"why.lead":"We're not just a scrap collection point — we have our own lab capability and process materials that ordinary buyers refuse.",
+"why.i1.h":"Fast reply by email and WhatsApp","why.i1.p":"We respond to inquiries sent by email or WhatsApp as quickly as possible.",
+"why.i2.h":"Free collection containers and pickup","why.i2.p":"For regular suppliers we provide containers and freight pickup free of charge.",
+"why.i3.h":"Independent analysis","why.i3.p":"Assay is done at an external lab; you get the result to review before payout.",
+"why.i4.h":"We also accept unknown alloys","why.i4.p":"Material you can't classify — we test it and suggest the correct classification.",
+"contact.eyebrow":"Contact","contact.title":"Prepare your inquiry and write to us","contact.lead":"For larger volumes we recommend attaching a photo of the material.",
+"contact.phone":"Phone","contact.email":"Email","contact.hours":"Hours","contact.hoursval":"Mon – Fri, 8:00 – 16:00",
+"contact.fast":"For the fastest reply please contact us by email or WhatsApp — we respond as quickly as possible.",
+"form.name":"Name / company","form.phone":"Phone","form.email":"Email","form.material":"Type of material",
+"form.opt1":"Precious metals","form.opt2":"Common and non-ferrous metals","form.opt3":"Refractory metals, HSS, carbide","form.opt4":"Rare earths","form.opt5":"Industrial / e-waste","form.opt6":"Not sure — need analysis",
+"form.msg":"Description and approximate quantity","form.msgph":"E.g. 40 kg of mixed carbide, VHM drills...",
+"form.submit":"Send inquiry","form.note":"By submitting you agree to processing of your contact details to handle the inquiry.",
+"footer.nav":"Navigation","footer.company":"Company","footer.rights":"© 2026 Spektra Metals. Prices are indicative and without guarantee.","footer.built":"Built for GitHub Pages"
+},
+cs: {
+"nav.process":"Jak to funguje","nav.categories":"Kovy","nav.prices":"Ceník","nav.why":"Proč my","nav.contact":"Kontakt","nav.cta":"Vyžádat nabídku",
+"hero.eyebrow":"Výkup a laboratorní analýza kovů",
+"hero.title":"Prodáváte kov? My ho vážíme přesně a platíme férově.",
+"hero.lead":"Vykupujeme drahé kovy, žáruvzdorné a technologické kovy, vzácné zeminy i průmyslový odpad s obsahem kovů. Nezávislý laboratorní rozbor, bezplatný odvoz kontejnerů a rychlé vyplacení.",
+"hero.btn1":"Poslat poptávku na výkup","hero.btn2":"Zobrazit ceník →",
+"hero.cert1":"let v oboru","hero.cert2":"vykupovaných kovů","hero.cert3num":"Rychle","hero.cert3":"e-mail / WhatsApp","hero.cert4":"za analýzu a odvoz",
+"process.eyebrow":"Postup výkupu","process.title":"Od poptávky k platbě ve čtyřech krocích",
+"process.s1.tag":"POPTÁVKA","process.s1.h":"Pošlete nám údaje","process.s1.p":"Napište nám druh a přibližné množství materiálu e-mailem, přes WhatsApp nebo formulářem níže.",
+"process.s2.tag":"ODVOZ","process.s2.h":"Doručení nebo odvoz","process.s2.p":"Materiál nám zašlete sami, nebo zajistíme bezplatný odvoz včetně sběrných nádob.",
+"process.s3.tag":"ANALÝZA","process.s3.h":"Nezávislý rozbor","process.s3.p":"Přesné stanovení obsahu kovu v nezávislé laboratoři, výsledek vám zašleme ke kontrole.",
+"process.s4.tag":"PLATBA","process.s4.h":"Vyplacení","process.s4.p":"Po odsouhlasení rozboru vyplácíme na účet nebo v hotovosti při osobním předání.",
+"cat.eyebrow":"Co vykupujeme","cat.title":"Šest skupin kovů a materiálů","cat.lead":"Seznam není konečný — neznámé slitiny a materiály rádi otestujeme ve vlastní laboratoři.",
+"cat.c1.h":"Drahé kovy","cat.c1.p":"Zlato, stříbro, platina, palladium a kovy platinové skupiny — v jakékoli podobě včetně roztoků a solí.",
+"cat.c2.h":"Žáruvzdorné kovy a tvrdokov","cat.c2.p":"Wolfram, tantal, molybden, hafnium, rhenium, HSS ocel a tvrdokov (slinutý karbid) z výroby a opotřebovaných nástrojů.",
+"cat.c3.h":"Technologické kovy","cat.c3.p":"Indium, gallium, germanium, tellur a selen z displejů, polovodičů a optických součástek.",
+"cat.c4.h":"Vzácné zeminy","cat.c4.p":"Neodym a dysprosium z magnetů, i ostatní prvky vzácných zemin v kovové či oxidické formě.",
+"cat.c5.h":"Běžné a barevné kovy","cat.c5.p":"Měď, nikl, cín, kobalt, titan, zirkonium, bismut a antimon v čisté i legované formě.",
+"cat.c6.h":"Průmyslový a elektroodpad","cat.c6.p":"Galvanické kaly, katalyzátory, desky plošných spojů, pájecí zbytky a laboratorní zbytky.",
+"cat.c6.t1":"Kaly","cat.c6.t2":"Katalyzátory",
+"price.eyebrow":"Aktuální ceník","price.title":"Výkupní ceny",
+"price.lead":"Ceny drahých a běžných kovů představují 45 % aktuální burzovní spotové ceny a aktualizují se automaticky. Ceny označené <span class=\"badge-fixed\">PEVNÁ</span> stanovujeme přímo my a burzovním kurzem se neřídí. Závazná cena vzniká vždy až po laboratorním rozboru konkrétní zásilky.",
+"price.loading":"Načítám aktuální kurz…",
+"price.tab1":"Drahé kovy","price.tab2":"Běžné kovy","price.tab3":"Žáruvzdorné a tech. kovy","price.tab4":"Vzácné zeminy",
+"price.th.material":"Materiál","price.th.purity":"Ryzost","price.th.form":"Forma","price.th.price":"Výkupní cena",
+"price.onrequest":"cena na vyžádání","price.fixed":"PEVNÁ",
+"price.note":"Ceny drahých a běžných kovů se přepočítávají automaticky z burzovního kurzu (45 % spotové ceny) jednou denně. Pevné ceny a ceny na vyžádání stanovujeme individuálně. Závazná cena vzniká vždy až po písemném potvrzení výsledku analýzy.",
+"mat.au":"Zlato","mat.ag":"Stříbro","mat.pt":"Platina","mat.pd":"Palladium","mat.ir":"Iridium","mat.rh":"Rhodium","mat.ru":"Ruthenium","mat.os":"Osmium",
+"mat.cu":"Měď","mat.cu.form":"holá / Millberry","mat.ni":"Nikl","mat.sn":"Cín","mat.co":"Kobalt","mat.al":"Hliník","mat.al.form":"čistý",
+"mat.ti":"Titan","mat.ti.form":"třísky / plech","mat.bi":"Bismut","mat.sb":"Antimon",
+"mat.hss":"HSS rychlořezná ocel","mat.hss.form":"smíšená","mat.hm":"Tvrdokov (slinutý karbid)","mat.hm.form":"vrtáky, destičky",
+"mat.ta":"Tantal","mat.hf":"Hafnium","mat.hf.form":"max 1 % Zr","mat.ge":"Germanium","mat.ge.form":"čočky / zlomky",
+"mat.w":"Wolfram","mat.mo":"Molybden","mat.nb":"Niob","mat.ga":"Gallium","mat.in":"Indium",
+"mat.nd":"Neodym","mat.nd.form":"kov / NdFeB magnety","mat.dy":"Dysprosium","mat.y":"Yttrium",
+"mat.lace":"Lanthan / Cer / Praseodym","mat.lace.form":"smíšený","mat.eu":"Europium / Terbium","mat.eu.form":"oxid","mat.sm":"Samarium / Gadolinium","mat.sm.form":"kov / oxid",
+"why.eyebrow":"Proč prodat právě nám","why.title":"Transparentnost je součástí ceny",
+"why.lead":"Nejsme jen sběrna druhotných surovin — máme vlastní laboratorní zázemí a zpracováváme i materiály, které běžný výkup odmítá.",
+"why.i1.h":"Rychlá odezva na e-mail a WhatsApp","why.i1.p":"Na poptávky zaslané e-mailem nebo přes WhatsApp odpovídáme v nejkratším možném čase.",
+"why.i2.h":"Bezplatné sběrné nádoby a odvoz","why.i2.p":"Pro pravidelné dodavatele zajistíme kontejnery a přepravu bez poplatku.",
+"why.i3.h":"Nezávislá analýza","why.i3.p":"Rozbor probíhá v externí laboratoři, výsledek dostanete k nahlédnutí před vyplacením.",
+"why.i4.h":"Přijímáme i neznámé slitiny","why.i4.p":"Materiál, který neumíte zařadit, otestujeme a navrhneme správné zatřídění.",
+"contact.eyebrow":"Kontakt","contact.title":"Připravte si poptávku a napište nám","contact.lead":"U větších objemů doporučujeme přiložit fotografii materiálu.",
+"contact.phone":"Telefon","contact.email":"E-mail","contact.hours":"Provozní doba","contact.hoursval":"Po – Pá, 8:00 – 16:00",
+"contact.fast":"Pro nejrychlejší odpověď nás prosím kontaktujte na e-mail nebo WhatsApp — odpovídáme v nejkratším možném čase.",
+"form.name":"Jméno / firma","form.phone":"Telefon","form.email":"E-mail","form.material":"Druh materiálu",
+"form.opt1":"Drahé kovy","form.opt2":"Běžné a barevné kovy","form.opt3":"Žáruvzdorné kovy, HSS, tvrdokov","form.opt4":"Vzácné zeminy","form.opt5":"Průmyslový / elektroodpad","form.opt6":"Nevím, potřebuji analýzu",
+"form.msg":"Popis a přibližné množství","form.msgph":"Např. 40 kg smíšeného tvrdokovu, VHM vrtáky...",
+"form.submit":"Odeslat poptávku","form.note":"Odesláním souhlasíte se zpracováním kontaktních údajů za účelem vyřízení poptávky.",
+"footer.nav":"Navigace","footer.company":"Společnost","footer.rights":"© 2026 Spektra Metals. Ceny jsou orientační a bez záruky.","footer.built":"Web postaven pro GitHub Pages"
+},
+de: {
+"nav.process":"So funktioniert's","nav.categories":"Metalle","nav.prices":"Preisliste","nav.why":"Warum wir","nav.contact":"Kontakt","nav.cta":"Angebot anfordern",
+"hero.eyebrow":"Metallankauf und Laboranalyse",
+"hero.title":"Sie verkaufen Metall? Wir wiegen präzise und zahlen fair.",
+"hero.lead":"Wir kaufen Edelmetalle, hochschmelzende und Technologiemetalle, Seltene Erden sowie metallhaltigen Industrieschrott. Unabhängige Laboranalyse, kostenlose Abholung der Behälter und schnelle Auszahlung.",
+"hero.btn1":"Ankaufsanfrage senden","hero.btn2":"Preisliste ansehen →",
+"hero.cert1":"Jahre Erfahrung","hero.cert2":"angekaufte Metalle","hero.cert3num":"Schnell","hero.cert3":"E-Mail / WhatsApp","hero.cert4":"für Analyse und Abholung",
+"process.eyebrow":"Ankaufsprozess","process.title":"Von der Anfrage zur Auszahlung in vier Schritten",
+"process.s1.tag":"ANFRAGE","process.s1.h":"Angaben senden","process.s1.p":"Teilen Sie uns Art und ungefähre Menge des Materials per E-Mail, WhatsApp oder über das Formular unten mit.",
+"process.s2.tag":"ABHOLUNG","process.s2.h":"Lieferung oder Abholung","process.s2.p":"Sie senden das Material selbst, oder wir organisieren eine kostenlose Abholung inklusive Sammelbehälter.",
+"process.s3.tag":"ANALYSE","process.s3.h":"Unabhängige Analyse","process.s3.p":"Präzise Bestimmung des Metallgehalts in einem unabhängigen Labor; das Ergebnis senden wir Ihnen zur Freigabe.",
+"process.s4.tag":"AUSZAHLUNG","process.s4.h":"Bezahlung","process.s4.p":"Nach Freigabe der Analyse zahlen wir auf Ihr Konto oder bar bei persönlicher Übergabe.",
+"cat.eyebrow":"Was wir ankaufen","cat.title":"Sechs Gruppen von Metallen und Materialien","cat.lead":"Die Liste ist nicht abschließend — unbekannte Legierungen und Materialien testen wir gerne im eigenen Labor.",
+"cat.c1.h":"Edelmetalle","cat.c1.p":"Gold, Silber, Platin, Palladium und Platingruppenmetalle — in jeder Form, einschließlich Lösungen und Salzen.",
+"cat.c2.h":"Hochschmelzende Metalle und Hartmetall","cat.c2.p":"Wolfram, Tantal, Molybdän, Hafnium, Rhenium, HSS-Stahl und Hartmetall aus Fertigung und Verschleißwerkzeugen.",
+"cat.c3.h":"Technologiemetalle","cat.c3.p":"Indium, Gallium, Germanium, Tellur und Selen aus Displays, Halbleitern und optischen Bauteilen.",
+"cat.c4.h":"Seltene Erden","cat.c4.p":"Neodym und Dysprosium aus Magneten sowie weitere Seltenerdelemente in metallischer oder oxidischer Form.",
+"cat.c5.h":"Gängige und Buntmetalle","cat.c5.p":"Kupfer, Nickel, Zinn, Kobalt, Titan, Zirkonium, Bismut und Antimon, rein oder legiert.",
+"cat.c6.h":"Industrie- und Elektroschrott","cat.c6.p":"Galvanikschlämme, Katalysatoren, Leiterplatten, Lötreste und Laborrückstände.",
+"cat.c6.t1":"Schlämme","cat.c6.t2":"Katalysatoren",
+"price.eyebrow":"Aktuelle Preisliste","price.title":"Ankaufspreise",
+"price.lead":"Die Preise für Edel- und gängige Metalle entsprechen 45 % des aktuellen Börsen-Spotpreises und werden automatisch aktualisiert. Mit <span class=\"badge-fixed\">FEST</span> markierte Preise legen wir selbst fest und folgen nicht dem Börsenkurs. Der verbindliche Preis ergibt sich immer erst nach der Laboranalyse der jeweiligen Lieferung.",
+"price.loading":"Aktueller Kurs wird geladen…",
+"price.tab1":"Edelmetalle","price.tab2":"Gängige Metalle","price.tab3":"Hochschmelzende & Techn. Metalle","price.tab4":"Seltene Erden",
+"price.th.material":"Material","price.th.purity":"Reinheit","price.th.form":"Form","price.th.price":"Ankaufspreis",
+"price.onrequest":"Preis auf Anfrage","price.fixed":"FEST",
+"price.note":"Preise für Edel- und gängige Metalle werden einmal täglich automatisch aus dem Börsenkurs (45 % des Spotpreises) neu berechnet. Feste Preise und Preise auf Anfrage legen wir individuell fest. Der verbindliche Preis ergibt sich immer erst nach schriftlicher Bestätigung des Analyseergebnisses.",
+"mat.au":"Gold","mat.ag":"Silber","mat.pt":"Platin","mat.pd":"Palladium","mat.ir":"Iridium","mat.rh":"Rhodium","mat.ru":"Ruthenium","mat.os":"Osmium",
+"mat.cu":"Kupfer","mat.cu.form":"blank / Millberry","mat.ni":"Nickel","mat.sn":"Zinn","mat.co":"Kobalt","mat.al":"Aluminium","mat.al.form":"rein",
+"mat.ti":"Titan","mat.ti.form":"Späne / Blech","mat.bi":"Bismut","mat.sb":"Antimon",
+"mat.hss":"HSS-Schnellarbeitsstahl","mat.hss.form":"gemischt","mat.hm":"Hartmetall","mat.hm.form":"Bohrer, Wendeplatten",
+"mat.ta":"Tantal","mat.hf":"Hafnium","mat.hf.form":"max. 1 % Zr","mat.ge":"Germanium","mat.ge.form":"Linsen / Bruch",
+"mat.w":"Wolfram","mat.mo":"Molybdän","mat.nb":"Niob","mat.ga":"Gallium","mat.in":"Indium",
+"mat.nd":"Neodym","mat.nd.form":"Metall / NdFeB-Magnete","mat.dy":"Dysprosium","mat.y":"Yttrium",
+"mat.lace":"Lanthan / Cer / Praseodym","mat.lace.form":"gemischt","mat.eu":"Europium / Terbium","mat.eu.form":"Oxid","mat.sm":"Samarium / Gadolinium","mat.sm.form":"Metall / Oxid",
+"why.eyebrow":"Warum bei uns verkaufen","why.title":"Transparenz gehört zum Preis dazu",
+"why.lead":"Wir sind nicht nur eine Schrottsammelstelle — wir verfügen über eigene Laborkapazität und verarbeiten auch Materialien, die der übliche Ankauf ablehnt.",
+"why.i1.h":"Schnelle Antwort per E-Mail und WhatsApp","why.i1.p":"Anfragen per E-Mail oder WhatsApp beantworten wir so schnell wie möglich.",
+"why.i2.h":"Kostenlose Sammelbehälter und Abholung","why.i2.p":"Für regelmäßige Lieferanten stellen wir Behälter und Spedition kostenlos bereit.",
+"why.i3.h":"Unabhängige Analyse","why.i3.p":"Die Analyse erfolgt in einem externen Labor; das Ergebnis erhalten Sie vor der Auszahlung zur Einsicht.",
+"why.i4.h":"Wir nehmen auch unbekannte Legierungen an","why.i4.p":"Material, das Sie nicht einordnen können, testen wir und schlagen die richtige Einstufung vor.",
+"contact.eyebrow":"Kontakt","contact.title":"Anfrage vorbereiten und uns schreiben","contact.lead":"Bei größeren Mengen empfehlen wir, ein Foto des Materials beizufügen.",
+"contact.phone":"Telefon","contact.email":"E-Mail","contact.hours":"Öffnungszeiten","contact.hoursval":"Mo – Fr, 8:00 – 16:00",
+"contact.fast":"Für die schnellste Antwort kontaktieren Sie uns bitte per E-Mail oder WhatsApp — wir antworten so schnell wie möglich.",
+"form.name":"Name / Firma","form.phone":"Telefon","form.email":"E-Mail","form.material":"Materialart",
+"form.opt1":"Edelmetalle","form.opt2":"Gängige und Buntmetalle","form.opt3":"Hochschmelzende Metalle, HSS, Hartmetall","form.opt4":"Seltene Erden","form.opt5":"Industrie- / Elektroschrott","form.opt6":"Unbekannt — Analyse nötig",
+"form.msg":"Beschreibung und ungefähre Menge","form.msgph":"z. B. 40 kg gemischtes Hartmetall, VHM-Bohrer...",
+"form.submit":"Anfrage senden","form.note":"Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Kontaktdaten zur Bearbeitung der Anfrage zu.",
+"footer.nav":"Navigation","footer.company":"Unternehmen","footer.rights":"© 2026 Spektra Metals. Preise sind unverbindlich und ohne Gewähr.","footer.built":"Erstellt für GitHub Pages"
+}
+};
+
+function applyLanguage(lang){
+  const dict = I18N[lang] || {};
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+    const key = el.getAttribute('data-i18n-ph');
+    if (dict[key]) el.setAttribute('placeholder', dict[key]);
+  });
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-switch button').forEach(function(b){
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  try { localStorage.setItem('site-lang', lang); } catch(e){}
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.lang-switch button').forEach(function(btn){
+    btn.addEventListener('click', function(){ applyLanguage(btn.dataset.lang); });
+  });
+  let saved = 'sk';
+  try { saved = localStorage.getItem('site-lang') || 'sk'; } catch(e){}
+  if (saved !== 'sk') applyLanguage(saved);
+});
+
+</script>
+<script>
+// ---------- Mobile nav ----------
+document.getElementById('burgerBtn').addEventListener('click', function(){
+  document.getElementById('navlinks').classList.toggle('open');
+});
+document.querySelectorAll('.navlinks a').forEach(function(a){
+  a.addEventListener('click', function(){ document.getElementById('navlinks').classList.remove('open'); });
+});
+
+// ---------- Price tabs ----------
+document.querySelectorAll('.price-tab').forEach(function(tab){
+  tab.addEventListener('click', function(){
+    document.querySelectorAll('.price-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.price-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ---------- Contact form (demo — GitHub Pages has no backend) ----------
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('name').value;
+  var email = document.getElementById('email').value;
+  var material = document.getElementById('material').value;
+  var msg = document.getElementById('msg').value;
+  var subject = encodeURIComponent('Dopyt na výkup — ' + material);
+  var body = encodeURIComponent('Meno/firma: ' + name + '\nE-mail: ' + email + '\nMateriál: ' + material + '\nPopis: ' + msg);
+  window.location.href = 'mailto:ivanvitrenko990@gmail.com?subject=' + subject + '&body=' + body;
+});
+
+// ---------- Live prices ----------
+// prices.json is written by a GitHub Action (see .github/workflows/update-prices.yml)
+// which pulls exchange spot prices once a day, multiplies precious/base metals by 0.45
+// and commits the result. If the file is missing or a fetch fails, the hardcoded
+// fallback values already in the HTML stay visible — the page still works offline
+// and on the very first deploy before the Action has run.
+
+function fmt(value, unit){
+  var n = Number(value);
+  if (isNaN(n)) return null;
+  return n.toLocaleString('sk-SK', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' € / ' + unit;
+}
+
+function renderPrices(data){
+  var map = {
+    'p-au': ['gold_eur_g','g'], 'p-ag': ['silver_eur_g','g'],
+    'p-pt': ['platinum_eur_g','g'], 'p-pd': ['palladium_eur_g','g'],
+    'p-cu': ['copper_eur_kg','kg'], 'p-ni': ['nickel_eur_kg','kg'],
+    'p-sn': ['tin_eur_kg','kg'], 'p-co': ['cobalt_eur_kg','kg'],
+    'p-al': ['aluminium_eur_kg','kg']
+  };
+  Object.keys(map).forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el || !data.buy) return;
+    var key = map[id][0], unit = map[id][1];
+    var text = fmt(data.buy[key], unit);
+    if (text) el.textContent = text;
+  });
+
+  var tickerData = [
+    ['Au 999', fmt(data.buy && data.buy.gold_eur_g, 'g')],
+    ['Ag 999', fmt(data.buy && data.buy.silver_eur_g, 'g')],
+    ['Pt 999', fmt(data.buy && data.buy.platinum_eur_g, 'g')],
+    ['Pd 999', fmt(data.buy && data.buy.palladium_eur_g, 'g')],
+    ['Cu', fmt(data.buy && data.buy.copper_eur_kg, 'kg')],
+    ['Ni', fmt(data.buy && data.buy.nickel_eur_kg, 'kg')],
+    ['Sn', fmt(data.buy && data.buy.tin_eur_kg, 'kg')],
+    ['Co', fmt(data.buy && data.buy.cobalt_eur_kg, 'kg')],
+    ['Al', fmt(data.buy && data.buy.aluminium_eur_kg, 'kg')],
+    ['HSS', '5,00 € / kg'],
+    ['Tvrdý zliatina', '60,00 € / kg'],
+    ['Ta', '184,00 € / kg']
+  ].filter(function(x){ return x[1]; });
+
+  var track = document.getElementById('tickerTrack');
+  var html = '';
+  for (var r = 0; r < 2; r++){
+    tickerData.forEach(function(item){
+      html += '<span>' + item[0] + ' <b>' + item[1] + '</b></span>';
+    });
+  }
+  if (tickerData.length) track.innerHTML = html;
+
+  var updEl = document.getElementById('priceUpdated');
+  if (updEl && data.updated){
+    var d = new Date(data.updated);
+    var stamp = isNaN(d) ? data.updated : d.toLocaleString('sk-SK');
+    updEl.textContent = 'Kurz aktualizovaný: ' + stamp + ' · zdroj: ' + (data.source || 'burzový kurz');
+    updEl.removeAttribute('data-i18n');
+  }
+}
+
+fetch('prices.json', {cache:'no-store'})
+  .then(function(r){ if(!r.ok) throw new Error('no prices.json yet'); return r.json(); })
+  .then(renderPrices)
+  .catch(function(){
+    var updEl = document.getElementById('priceUpdated');
+    if (updEl){
+      updEl.textContent = 'Zobrazujú sa orientačné ceny, denná automatická aktualizácia ešte nebola spustená.';
+      updEl.removeAttribute('data-i18n');
+    }
+    // fill the ticker from the fallback numbers already printed in the HTML
+    var fallback = {buy:{
+      gold_eur_g:58.05, silver_eur_g:0.86, platinum_eur_g:23.34, palladium_eur_g:17.51,
+      copper_eur_kg:6.03, nickel_eur_kg:6.44, tin_eur_kg:23.09, cobalt_eur_kg:13.50, aluminium_eur_kg:0.99
+    }};
+    var tickerData = [
+      ['Au 999', fmt(fallback.buy.gold_eur_g,'g')], ['Ag 999', fmt(fallback.buy.silver_eur_g,'g')],
+      ['Pt 999', fmt(fallback.buy.platinum_eur_g,'g')], ['Pd 999', fmt(fallback.buy.palladium_eur_g,'g')],
+      ['Cu', fmt(fallback.buy.copper_eur_kg,'kg')], ['Ni', fmt(fallback.buy.nickel_eur_kg,'kg')],
+      ['Sn', fmt(fallback.buy.tin_eur_kg,'kg')], ['Co', fmt(fallback.buy.cobalt_eur_kg,'kg')],
+      ['Al', fmt(fallback.buy.aluminium_eur_kg,'kg')], ['HSS', '5,00 € / kg'], ['Tvrdý zliatina', '60,00 € / kg'], ['Ta', '184,00 € / kg']
+    ];
+    var track = document.getElementById('tickerTrack');
+    var html = '';
+    for (var r=0; r<2; r++){ tickerData.forEach(function(item){ html += '<span>' + item[0] + ' <b>' + item[1] + '</b></span>'; }); }
+    track.innerHTML = html;
+  });
+
+</script>
+</body>
+</html>
